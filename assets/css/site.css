@@ -1,10 +1,14 @@
+/* Adventor (TeX Gyre) é a versão livre equivalente à Century Gothic. Licença em assets/fonts/LICENCA.txt */
+@font-face{font-family:Adventor;font-weight:400;font-style:normal;font-display:swap;src:url(/assets/fonts/adventor-regular.woff2) format('woff2')}
+@font-face{font-family:Adventor;font-weight:700;font-style:normal;font-display:swap;src:url(/assets/fonts/adventor-bold.woff2) format('woff2')}
+@font-face{font-family:Adventor;font-weight:400;font-style:italic;font-display:swap;src:url(/assets/fonts/adventor-italic.woff2) format('woff2')}
 /* Mesa lilás quadriculada, folhas brancas por cima. Amarelo só em detalhes: marca-texto, fita e peça escolhida. */
-:root{--paper:#e9e2fb;--card:#fff;--ink:#2a1f66;--soft:#5f5790;--grid:#cfc4f0;--roxo:#4a37b0;--mark:#f9dc1c;--shade:#f3effe;--tom:#c0462a;--jerry:#0f7a64;--felt:#8a7bd8;--disp:"Lexend",system-ui,sans-serif;--body:"Atkinson Hyperlegible",system-ui,sans-serif;--mao:"Caveat Brush",cursive;color-scheme:light}
+:root{--paper:#e9e2fb;--card:#fff;--ink:#2a1f66;--soft:#5f5790;--grid:#cfc4f0;--roxo:#4a37b0;--mark:#f9dc1c;--shade:#f3effe;--tom:#c0462a;--jerry:#0f7a64;--felt:#8a7bd8;--disp:var(--texto);--body:var(--texto);--texto:"Century Gothic",CenturyGothic,"Adventor","URW Gothic",sans-serif;--mao:"Caveat Brush",cursive;color-scheme:light}
 *{box-sizing:border-box}
-body{margin:0;color:var(--ink);font:17px/1.6 var(--body);background:var(--paper);background-image:linear-gradient(#ded4f7 1px,transparent 1px),linear-gradient(90deg,#ded4f7 1px,transparent 1px);background-size:26px 26px}
+body{margin:0;color:var(--ink);font:16px/1.65 var(--body);background:var(--paper);background-image:linear-gradient(#ded4f7 1px,transparent 1px),linear-gradient(90deg,#ded4f7 1px,transparent 1px);background-size:26px 26px}
 main{max-width:1020px;margin:0 auto;padding:12px 18px 56px}
-h1,h2,h3{font-family:var(--disp);line-height:1.2;font-weight:600;text-wrap:balance}
-h1{font-size:clamp(28px,4.4vw,40px);margin:0 0 14px;letter-spacing:-.015em}
+h1,h2,h3{font-family:var(--disp);line-height:1.2;font-weight:700;text-wrap:balance}
+h1{font-size:clamp(28px,4.4vw,40px);margin:0 0 14px;letter-spacing:-.02em}
 h2{font-size:25px;margin:48px 0 14px}
 h3{font-size:19px;margin:24px 0 6px}
 p,li{max-width:66ch}
@@ -16,7 +20,7 @@ img{max-width:100%;height:auto}
 
 /* topo */
 .top nav{max-width:1020px;margin:0 auto;padding:18px 18px 14px;display:flex;flex-wrap:wrap;gap:6px 26px;align-items:baseline}
-.top a{color:var(--ink);text-decoration:none;font:500 16px var(--disp);padding:4px 0}
+.top a{color:var(--ink);text-decoration:none;font:700 16px var(--disp);padding:4px 0}
 .top a.brand{font:400 36px/1 var(--mao);color:var(--roxo);margin-right:auto}
 .top a:not(.brand):hover{color:var(--roxo)}
 .top a[aria-current]{box-shadow:inset 0 -9px 0 var(--mark)}
@@ -31,7 +35,7 @@ footer{max-width:1020px;margin:0 auto;padding:18px 18px 40px;color:var(--soft);f
 /* início */
 .open{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:28px 44px;align-items:start;padding-top:26px}
 .open .intro{padding-top:18px}
-.open .intro p{font-size:18px}
+.open .intro p{font-size:17px}
 .challenge{position:relative;padding-top:30px}
 .challenge::before{content:"";position:absolute;top:-13px;left:50%;width:112px;height:27px;margin-left:-56px;background:var(--mark);opacity:.92;transform:rotate(-2deg)}
 .challenge h2{font-size:21px;margin:0 0 6px}
@@ -46,7 +50,7 @@ footer{max-width:1020px;margin:0 auto;padding:18px 18px 40px;color:var(--soft);f
 .cards a:hover{transform:translateY(-3px)}
 .cards a:hover strong{text-decoration:underline;text-decoration-color:var(--mark);text-decoration-thickness:4px;text-underline-offset:4px}
 .cards img{display:block;width:100%}
-.cards strong{display:block;font:600 18px/1.3 var(--disp);margin:14px 18px 4px}
+.cards strong{display:block;font:700 18px/1.3 var(--disp);margin:14px 18px 4px}
 .cards span{display:block;margin:0 18px 18px;color:var(--soft);font-size:16px;line-height:1.45}
 @media (max-width:760px){.cards{grid-template-columns:minmax(0,1fr)}.cards a{display:grid;grid-template-columns:128px minmax(0,1fr)}.cards img{grid-row:1/3;height:100%;object-fit:cover}.cards strong{margin:12px 14px 2px}.cards span{margin:0 14px 12px;font-size:15px}}
 
@@ -54,14 +58,14 @@ footer{max-width:1020px;margin:0 auto;padding:18px 18px 40px;color:var(--soft);f
 .list{list-style:none;margin:0;padding:4px 24px;background:var(--card);border-radius:6px;box-shadow:0 1px 2px rgba(42,31,102,.14),0 8px 22px rgba(74,55,176,.09)}
 .list li{max-width:none;padding:16px 0;border-top:1px solid var(--grid)}
 .list li:first-child{border-top:0}
-.list a{font:600 18px/1.35 var(--disp);color:var(--ink);text-decoration:none}
+.list a{font:700 18px/1.35 var(--disp);color:var(--ink);text-decoration:none}
 .list a:hover{color:var(--roxo);text-decoration:underline}
 .list p{margin:2px 0 0}
 .list small{display:block;color:var(--soft);font-size:15px}
 .acts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px}
 .acts a{display:grid;grid-template-columns:112px minmax(0,1fr);gap:0 14px;align-items:center;color:inherit;text-decoration:none}
 .acts img{border-radius:6px;display:block}
-.acts strong{font:600 17px/1.3 var(--disp);display:block}
+.acts strong{font:700 17px/1.3 var(--disp);display:block}
 .acts a:hover strong{text-decoration:underline;text-decoration-color:var(--roxo)}
 .acts small{color:var(--soft);font-size:15px;line-height:1.35;display:block}
 @media (max-width:640px){.acts{grid-template-columns:minmax(0,1fr)}.sheet,.list{padding-left:16px;padding-right:16px}}
@@ -74,14 +78,14 @@ button:hover{border-color:var(--roxo)}
 button[aria-pressed="true"],button.go{background:var(--roxo);border-color:var(--roxo);color:#fff}
 input{font:inherit;width:68px;padding:5px 8px;color:var(--ink);background:#fff;border:1px solid #a99bdc;border-radius:5px}
 fieldset{border:0;padding:0;margin:0 0 18px;min-width:0}
-legend{font:500 15px var(--disp);padding:0;margin-bottom:7px;color:var(--soft)}
+legend{font:700 15px var(--disp);padding:0;margin-bottom:7px;color:var(--soft)}
 .err{color:var(--tom);font-size:14px;margin:6px 0 0}
-.say,#status,#rv-status{font:500 18px/1.4 var(--disp);min-height:52px;margin:14px 0 0}
+.say,#status,#rv-status{font:700 18px/1.4 var(--disp);min-height:52px;margin:14px 0 0}
 .game{padding:22px 24px;display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:26px;margin:22px 0;align-items:start}
 @media (max-width:760px){.game{grid-template-columns:minmax(0,1fr);padding:16px}}
 .piles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .pile{background:var(--shade);border-radius:5px;padding:12px;min-width:0}
-.pile p{margin:0 0 8px;font:500 15px var(--disp)}
+.pile p{margin:0 0 8px;font:700 15px var(--disp)}
 .stones{display:grid;grid-template-columns:repeat(5,minmax(0,34px));gap:6px;align-content:start;justify-content:center;min-height:74px}
 .stones i{display:block;aspect-ratio:1.2;border-radius:46% 54% 42% 58%/58% 47% 53% 42%;background:var(--roxo);border:2px solid transparent;cursor:pointer}
 .stones i:nth-child(3n+2){background:#6a59c8;border-radius:56% 44% 52% 48%/46% 56% 44% 54%;transform:rotate(-5deg)}
@@ -89,7 +93,7 @@ legend{font:500 15px var(--disp);padding:0;margin-bottom:7px;color:var(--soft)}
 .stones i.sel{background:var(--mark);border-color:var(--ink)}
 .stones i.gone{background:none;border:2px dashed #a99bdc;cursor:default}
 .pick{margin-top:12px}
-.pick output{font:600 21px var(--disp);min-width:30px;text-align:center}
+.pick output{font:700 21px var(--disp);min-width:30px;text-align:center}
 
 /* páginas dos jogos */
 .back{font-size:15px;margin:6px 0 16px}
@@ -97,7 +101,7 @@ legend{font:500 15px var(--disp);padding:0;margin-bottom:7px;color:var(--soft)}
 .problem h2{font-size:17px;margin:0 0 6px}
 .problem p{margin:0}
 details{padding:0 20px;margin:0 0 10px}
-summary{cursor:pointer;font:500 17px/1.4 var(--disp);padding:14px 0}
+summary{cursor:pointer;font:700 17px/1.4 var(--disp);padding:14px 0}
 details[open]{padding-bottom:10px}
 table{border-collapse:collapse;margin:8px 0 16px;font-variant-numeric:tabular-nums}
 th,td{border-bottom:1px solid var(--grid);padding:5px 18px 5px 0;text-align:left}
@@ -122,7 +126,7 @@ svg text{fill:var(--soft);font:11px var(--body)}
 #w-map .ray{stroke:var(--roxo);stroke-width:1.2;stroke-dasharray:5 4}
 #rv .play{max-width:600px;padding:20px 22px}
 #rv .row{margin:0 0 10px}
-#rv-score{display:flex;justify-content:space-between;font:500 18px var(--disp);margin:14px 0 8px}
+#rv-score{display:flex;justify-content:space-between;font:700 18px var(--disp);margin:14px 0 8px}
 #rv .chip{display:inline-block;width:.85em;height:.85em;border-radius:50%;border:1.5px solid var(--soft);margin-right:.35em;vertical-align:-.05em}
 #rv-status{text-align:center}
 .b{fill:#1b1440}.w{fill:#fff}
@@ -131,7 +135,7 @@ svg text{fill:var(--soft);font:11px var(--body)}
 
 /* publicações */
 .post{padding:clamp(20px,5vw,48px);max-width:800px}
-.post p,.post li{font-size:18px}
+.post p,.post li{font-size:17px}
 .post h2{margin-top:34px;font-size:22px}
 .meta{color:var(--soft);font-size:16px;margin:0 0 22px}
 .cover,.post img{border-radius:5px}
@@ -146,7 +150,7 @@ svg text{fill:var(--soft);font:11px var(--body)}
 .plan ol{margin:10px 0;padding-left:22px}
 .plan li{margin-bottom:5px}
 .facts{margin:14px 0 0}
-.facts dt{font:500 14px var(--disp);color:var(--soft)}
+.facts dt{font:700 14px var(--disp);color:var(--soft)}
 .facts dd{margin:0 0 9px;line-height:1.4}
 @media (max-width:760px){.plan{grid-template-columns:minmax(0,1fr);padding:16px;gap:16px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
