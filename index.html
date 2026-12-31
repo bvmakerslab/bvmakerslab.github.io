@@ -1,0 +1,24 @@
+---
+layout: default
+section: inicio
+scripts: [pilhas, inicio]
+---
+<div class="hero">
+<div>
+<h1>Quatro pedras de um lado, seis do outro. Sua vez.</h1>
+<p>Tire quantas pedras quiser de uma pilha, ou a mesma quantidade das duas. Quem tirar a última pedra vence.</p>
+<p>Aqui, só uma jogada garante a vitória. Qual é?</p>
+</div>
+<div>
+<div id="hero-piles"></div>
+<p class="say" id="hero-say" aria-live="polite"></p>
+</div>
+</div>
+<h2>Aqui a gente joga, monta e prova</h2>
+<p>O BVMakers é um clube de estudantes do ensino médio. A gente estuda matemática avançada, constrói coisas com as próprias mãos e conta para os outros o que descobriu.</p>
+<p>Comece por um jogo. Quando desconfiar de um padrão, tente provar que ele sempre funciona.</p>
+<div class="three" style="margin-top:28px">
+<div><h2>Jogos</h2><p>Contra o computador ou em dupla, com a origem de cada jogo e uma demonstração.</p><ul><li><a href="/jogos/duas-pilhas/">Duas pilhas</a></li><li><a href="/jogos/tom-e-jerry/">Tom e Jerry no tabuleiro</a></li><li><a href="/jogos/reversi/">Reversi</a></li></ul></div>
+<div><h2>Publicações</h2><p>Ciência e matemática explicadas de um jeito que dá para acompanhar.</p><ul>{% for post in site.posts limit:4 %}<li><a href="{{ post.url }}">{{ post.title | escape }}</a></li>{% endfor %}</ul></div>
+<div><h2>Dinâmicas</h2><p>Atividades e projetos para fazer nos encontros, com material simples.</p><ul><li><a href="/dinamicas/">Monte o seu Reversi</a></li><li><a href="/dinamicas/">Torneio das duas pilhas</a></li><li><a href="/dinamicas/">Tabuleiro gigante</a></li><li><a href="/dinamicas/">A dama encurralada</a></li></ul></div>
+</div>

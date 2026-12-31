@@ -1,0 +1,15 @@
+title: BVMakers
+description: Clube de estudantes do ensino médio que joga, monta e prova. Matemática avançada, ciência e cultura maker.
+lang: pt-BR
+url: https://bvmakerslab.github.io
+timezone: America/Sao_Paulo
+future: true
+exclude: [README.md]
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+      permalink: /publicacoes/:title/
+      section: publicacoes

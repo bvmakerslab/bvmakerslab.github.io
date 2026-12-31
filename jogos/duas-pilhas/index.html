@@ -1,0 +1,51 @@
+---
+layout: default
+title: Duas pilhas
+section: jogos
+scripts: [pilhas, duas-pilhas]
+---
+<p class="back"><a href="/jogos/">Todos os jogos</a></p>
+<h1>Duas pilhas</h1>
+<div class="problem">
+<h2>O problema que inspirou o jogo</h2>
+<p>Dois jogadores jogam alternadamente removendo pedras de duas pilhas sobre uma mesa. Na sua vez, cada jogador pode remover qualquer quantidade de pedras de uma pilha ou igual número de pedras de ambas as pilhas. O ganhador é aquele que retirar a última pedra. Determine todas as posições perdedoras.</p>
+</div>
+<p>O jogo é conhecido como <strong>jogo de Wythoff</strong>. O matemático holandês W. A. Wythoff publicou a análise dele em 1907. Há relatos de um jogo igual na China, com um nome que quer dizer “escolher pedras”.</p>
+<div class="game">
+<div>
+<fieldset><legend>Quem joga</legend><div class="row">
+<button id="w-m1" data-wmode="1">Eu começo</button><button id="w-m2" data-wmode="2">Computador começa</button><button id="w-m0" data-wmode="0">Duas pessoas</button></div></fieldset>
+<fieldset><legend>Computador</legend><div class="row">
+<button id="w-easy" data-wlevel="0">Fácil</button><button id="w-hard" data-wlevel="1">Não erra</button></div></fieldset>
+<fieldset><legend>Pilhas</legend><div class="row">
+<label for="w-a">A</label><input type="number" id="w-a" min="1" max="20" value="8" aria-describedby="w-err">
+<label for="w-b">B</label><input type="number" id="w-b" min="1" max="20" value="12" aria-describedby="w-err">
+<button id="w-make">Criar</button><button id="w-rand">Sortear</button></div>
+<p class="err" id="w-err" aria-live="polite"></p></fieldset>
+<fieldset><legend>Partida</legend><div class="row"><button id="w-undo">Desfazer</button><button id="w-hint">Dica</button><button id="w-reset">Recomeçar</button></div></fieldset>
+</div>
+<div><div id="w-piles"></div><p class="say" id="w-say" aria-live="polite" aria-atomic="true"></p></div>
+</div>
+<h2>Desafios</h2>
+<p>Uma posição é <strong>perdedora</strong> quando quem tem a vez perde, se o adversário jogar certo.</p>
+<details><summary>1. Por que 1 e 2 é uma posição perdedora?</summary>
+<p>De (1, 2) só dá para chegar a (0, 2), (1, 1), (1, 0) ou (0, 1). Em todas elas o adversário tira tudo o que resta e vence.</p></details>
+<details><summary>2. Qual é a próxima posição perdedora depois de (1, 2)?</summary>
+<p>É (3, 5). Qualquer jogada a partir dela permite ao adversário chegar a (1, 2) ou a (0, 0).</p></details>
+<h2>A demonstração</h2>
+<details><summary>Abrir a lista das posições perdedoras e a prova</summary>
+<p><strong>A construção.</strong> Comece com (0, 0): não há pedra para tirar, então quem tem a vez já perdeu. Para montar o par de número n, tome como a<sub>n</sub> o menor inteiro positivo que ainda não apareceu e faça b<sub>n</sub> = a<sub>n</sub> + n.</p>
+<div class="wide"><table id="w-table"></table></div>
+<p>Cada inteiro positivo aparece em exatamente um par, e cada diferença n também aparece uma única vez. A ordem das pilhas não importa.</p>
+<p><strong>De um par da lista não se chega a outro.</strong> Mexer em uma só pilha conserva um dos números, e ele pertence a um único par. Tirar o mesmo das duas conserva a diferença, que também pertence a um único par.</p>
+<p><strong>De fora da lista sempre se chega a um par.</strong> Considere pilhas x ≤ y fora da lista. Se x = 0, tire toda a outra pilha. Se x = b<sub>n</sub>, reduza y até a<sub>n</sub>. Se x = a<sub>n</sub> e y &gt; b<sub>n</sub>, reduza y até b<sub>n</sub>. Resta x = a<sub>n</sub> e y &lt; b<sub>n</sub>: a diferença d = y − x é menor que n, então tire o mesmo das duas até chegar a (a<sub>d</sub>, b<sub>d</sub>).</p>
+<p>Quem recebe um par da lista é obrigado a sair dela, e o adversário sempre consegue voltar. Como as pedras acabam, quem volta à lista chega a (0, 0) e vence. Logo, as posições perdedoras são exatamente os pares da lista.</p>
+<p><strong>A fórmula.</strong> Com φ = (1 + √5)/2 ≈ 1,618, o número de ouro:</p>
+<p style="font:800 22px var(--disp)">a<sub>n</sub> = ⌊nφ⌋ &nbsp; b<sub>n</sub> = ⌊nφ²⌋ = a<sub>n</sub> + n</p>
+<p>O símbolo ⌊x⌋ é a parte inteira de x. Como 1/φ + 1/φ² = 1, o teorema de Beatty garante que as duas sequências, juntas, passam por cada inteiro positivo uma única vez. Como φ² = φ + 1, a diferença entre elas é n. São as mesmas propriedades da construção, então as listas coincidem.</p>
+<h3>O mapa das posições</h3>
+<p>Cada casa é um par de pilhas, e as amarelas são perdedoras. Clique numa casa para ver a melhor jogada.</p>
+<svg id="w-map" tabindex="0" role="application" aria-label="Mapa das posições de 0 a 20 pedras. Use as setas para escolher uma casa."></svg>
+<p class="say" id="w-mapsay" aria-live="polite"></p>
+<p>Leia mais em <a href="/publicacoes/numero-de-ouro/">O número de ouro em duas pilhas</a>.</p>
+</details>

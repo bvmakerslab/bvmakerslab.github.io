@@ -1,0 +1,43 @@
+media:
+  input: assets/uploads
+  output: /assets/uploads
+  categories: [image]
+content:
+  - name: posts
+    label: Publicações
+    type: collection
+    path: _posts
+    filename: '{year}-{month}-{day}-{primary}.md'
+    fields:
+      - name: title
+        label: Título
+        type: string
+        required: true
+      - name: description
+        label: Resumo
+        type: text
+        description: "Uma ou duas frases que aparecem na lista de publicações."
+        required: true
+      - name: date
+        label: Data
+        type: date
+        required: true
+      - name: autoria
+        label: Quem escreveu
+        type: string
+        description: "Use só o primeiro nome."
+      - name: capa
+        label: Imagem de capa
+        type: image
+      - name: capa_descricao
+        label: Descrição da imagem
+        type: string
+        description: "O que aparece na imagem, para quem usa leitor de tela."
+      - name: published
+        label: Aparece no site
+        type: boolean
+        default: false
+        description: "Deixe desligado até alguém revisar."
+      - name: body
+        label: Texto
+        type: rich-text

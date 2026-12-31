@@ -1,0 +1,11 @@
+---
+layout: default
+---
+<article class="post">
+<p class="back"><a href="/publicacoes/">Todas as publicações</a></p>
+<h1>{{ page.title | escape }}</h1>
+<p class="meta">{% if page.autoria %}Por {{ page.autoria | escape }}, {% endif %}{{ page.date | date: "%d/%m/%Y" }}</p>
+{% if page.capa %}<p><img class="cover" src="{{ page.capa }}" alt="{{ page.capa_descricao | escape }}"></p>{% endif %}
+{{ content }}
+</article>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>

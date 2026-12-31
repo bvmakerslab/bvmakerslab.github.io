@@ -1,0 +1,20 @@
+---
+layout: default
+title: Publicações
+section: publicacoes
+---
+<h1>Publicações</h1>
+<p>Textos do clube sobre matemática, ciência e projetos.</p>
+<ul class="list">
+{% for post in site.posts %}<li><a href="{{ post.url }}">{{ post.title | escape }}</a><p>{{ post.description | escape }}</p></li>
+{% endfor %}</ul>
+<h2>Quer escrever para o clube?</h2>
+<p>Não precisa ser especialista. Escolha algo que você aprendeu, montou ou tentou e não deu certo. Um bom roteiro:</p>
+<ol>
+<li><strong>Comece com uma pergunta</strong> que alguém da sua turma faria.</li>
+<li><strong>Mostre um exemplo pequeno</strong>, com números, foto ou desenho.</li>
+<li><strong>Explique a ideia principal</strong> em voz alta para alguém. O que a pessoa não entendeu, reescreva.</li>
+<li><strong>Conte de onde tirou</strong> as informações e dê crédito às imagens.</li>
+<li><strong>Termine com um desafio</strong> para quem leu.</li>
+</ol>
+<p>Se aparecer alguém na foto, peça autorização antes. Para menores de idade, a autorização é dos responsáveis.</p>

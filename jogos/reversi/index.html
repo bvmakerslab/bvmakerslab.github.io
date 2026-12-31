@@ -1,0 +1,36 @@
+---
+layout: default
+title: Reversi
+section: jogos
+scripts: [reversi]
+---
+<div id="rv">
+<p class="back"><a href="/jogos/">Todos os jogos</a></p>
+<h1>Reversi</h1>
+<div class="problem">
+<h2>De onde vem o jogo</h2>
+<p>O Reversi surgiu na Inglaterra por volta de 1883, e dois ingleses, Lewis Waterman e John Mollett, disputaram a autoria. A versão moderna, Othello, foi lançada no Japão por Goro Hasegawa nos anos 1970.</p>
+</div>
+<p>Jogue uma peça que cerque peças do adversário em linha reta ou diagonal. As peças cercadas viram para a sua cor. Ganha quem tiver mais peças no fim.</p>
+<div class="play">
+<div class="row" role="group" aria-label="Quem joga">
+<button data-mode="1">Eu jogo de pretas</button><button data-mode="2">Eu jogo de brancas</button><button data-mode="0">Duas pessoas</button>
+</div>
+<div class="row" role="group" aria-label="Nível e tamanho">
+<button data-level="1">Fácil</button><button data-level="4">Difícil</button><button data-size="8">8×8</button><button data-size="6">6×6</button>
+</div>
+<div class="row">
+<button id="rv-undo">Desfazer</button><button id="rv-reset">Recomeçar</button><button id="rv-show" aria-pressed="true">Mostrar jogadas</button>
+</div>
+<div id="rv-score"></div>
+<svg id="rv-board" tabindex="0" role="application" aria-label="Tabuleiro. Use as setas para escolher a casa e Enter para jogar."></svg>
+<p id="rv-status" aria-live="polite" aria-atomic="true"></p>
+
+</div>
+<h2>A demonstração</h2>
+<details><summary>Por que uma peça no canto nunca mais vira?</summary>
+<p>Para virar, uma peça precisa estar entre duas peças do adversário na mesma linha, coluna ou diagonal. Ou seja, tem de haver casas dos dois lados dela.</p>
+<p>No canto isso não acontece em nenhuma direção: de um lado há casas, do outro o tabuleiro acaba. Logo, a peça do canto fica com a mesma cor até o fim, e serve de apoio para proteger as vizinhas.</p>
+<p>Uma peça na borda, fora do canto, só pode virar ao longo da própria borda.</p></details>
+<p>Leia mais em <a href="/publicacoes/jogo-resolvido/">Quando um jogo está resolvido?</a></p>
+</div>

@@ -1,0 +1,85 @@
+---
+layout: default
+title: Tom e Jerry no tabuleiro
+section: jogos
+scripts: [tom-e-jerry]
+---
+<div id="tj">
+<p class="back"><a href="/jogos/">Todos os jogos</a></p>
+<h1>Tom e Jerry no tabuleiro</h1>
+<div class="problem">
+<h2>O problema que inspirou o jogo</h2>
+<p>Tom e Jerry jogam o seguinte jogo. Eles colocam alternadamente pinos idênticos em casas vazias de um tabuleiro 20×20 (um pino de cada vez). Tom é o primeiro a jogar. Vence quem, em sua jogada, formar um bloco de quatro pinos vizinhos. Dois pinos são vizinhos se estiverem em casas com um lado em comum. Determine quem possui a estratégia vencedora.</p>
+</div>
+<p>Aqui, “bloco” é um quadrado 2×2 cheio. O desafio 3 trata da outra leitura do enunciado. Os pinos não têm dono: <span class="key kt"></span>laranja e <span class="key kj"></span>verde só mostram quem os colocou.</p>
+<section class="game" aria-label="Jogo">
+<div>
+<fieldset>
+<legend>Tabuleiro</legend>
+<div class="row" id="presets">
+<button data-size="20x20">20×20</button><button data-size="6x6">6×6</button><button data-size="5x5">5×5</button><button data-size="4x5">4×5</button>
+</div>
+<div class="row" style="margin-top:8px">
+<label for="nr">Linhas</label><input type="number" id="nr" min="2" max="20" value="20" aria-describedby="err">
+<label for="nc">Colunas</label><input type="number" id="nc" min="2" max="20" value="20" aria-describedby="err">
+<button id="make">Criar</button>
+</div>
+<p class="err" id="err" aria-live="polite"></p>
+</fieldset>
+<fieldset>
+<legend>Quem joga</legend>
+<div class="row" id="modes">
+<button data-mode="vsJ" aria-pressed="true">Eu sou Tom</button>
+<button data-mode="vsT" aria-pressed="false">Eu sou Jerry</button>
+<button data-mode="duo" aria-pressed="false">Duas pessoas</button>
+</div>
+</fieldset>
+<fieldset>
+<legend>Partida</legend>
+<div class="row">
+<button id="undo">Desfazer</button><button id="hint">Dica</button><button id="reset">Recomeçar</button><button id="auto">Assistir</button>
+</div>
+</fieldset>
+<button id="reveal" aria-expanded="false">Quem leva vantagem neste tamanho?</button>
+<p id="theory" aria-live="polite"></p>
+</div>
+<div>
+<div class="boardbox">
+<svg id="board" tabindex="0" role="application" aria-label="Tabuleiro. Use as setas para escolher a casa e Enter para jogar."></svg>
+</div>
+<p id="status" aria-live="polite" aria-atomic="true"></p>
+</div>
+</section>
+
+<h2>Desafios</h2>
+<p>Jogue algumas partidas antes de abrir as respostas.</p>
+<details>
+<summary>1. No tabuleiro 5×5, quem consegue vencer sempre?</summary>
+<p>Tom. Ele começa na casa central. Depois, responde a cada jogada de Jerry na casa simétrica em relação ao centro, e completa um quadrado assim que puder.</p>
+<p>Num tabuleiro ímpar por ímpar, duas casas simétricas nunca cabem no mesmo quadrado 2×2. Por isso a cópia de Tom nunca deixa três pinos para Jerry aproveitar.</p>
+</details>
+<details>
+<summary>2. No tabuleiro 4×5, por que copiar não funciona?</summary>
+<p>Na coluna do meio há casas simétricas que são vizinhas, e a cópia pode entregar o jogo. As casas são escritas como (linha, coluna).</p>
+<div class="wide"><table><tr><th>Rodada</th><th>Tom</th><th>Jerry, copiando</th></tr><tr><td>1</td><td>(2, 2)</td><td>(3, 4)</td></tr><tr><td>2</td><td>(2, 3)</td><td>(3, 3)</td></tr><tr><td>3</td><td>(3, 2) e vence</td><td></td></tr></table></div>
+<p>Mesmo assim, o computador testou todas as partidas do 4×5 e Jerry vence com jogadas melhores que a cópia.</p>
+</details>
+<details>
+<summary>3. E se valer qualquer grupo de quatro pinos ligados pelos lados?</summary>
+<p>Nessa versão, linhas, L e T também vencem, e a cópia simples falha no 20×20:</p>
+<div class="wide"><table><tr><th>Rodada</th><th>Tom</th><th>Jerry, copiando</th></tr><tr><td>1</td><td>(9, 11)</td><td>(12, 10)</td></tr><tr><td>2</td><td>(10, 10)</td><td>(11, 11)</td></tr><tr><td>3</td><td>(10, 11) e vence</td><td></td></tr></table></div>
+<p>Em tabuleiros pequenos com lados pares (até 6×6 e 4×8), um programa mostrou que o segundo jogador ainda vence. Uma demonstração para o 20×20 fica como desafio aberto para o clube. O jogo acima usa só a regra do quadrado 2×2.</p>
+</details>
+
+<h2>A solução do 20×20</h2>
+<details>
+<summary>Abrir a estratégia e a demonstração</summary>
+<p><strong>Jerry vence.</strong> Se puder completar um quadrado, completa. Se não, joga na casa simétrica à de Tom em relação ao centro: a (i, j) responde com (21−i, 21−j).</p>
+<p>Clique numa casa para ver a resposta.</p>
+<svg id="mirror" tabindex="0" role="application" aria-label="Demonstração da simetria. Use as setas para mover a casa de Tom."></svg>
+<p id="pair" aria-live="polite"></p>
+<p><strong>A cópia é sempre possível.</strong> Como o lado é par, nenhuma casa é simétrica de si mesma. Depois de cada resposta de Jerry a posição é simétrica, então a casa oposta à de Tom está vazia.</p>
+<p><strong>Tom nunca completa um quadrado.</strong> Basta ver que a resposta de Jerry não deixa três pinos em nenhum quadrado. Suponha que Tom jogou em Y e Jerry em Y′, e que um quadrado Q ficou com três pinos. Como Jerry não podia vencer antes, Q contém Y′. Pela simetria, o quadrado oposto a Q também tem três pinos, contém Y′, e portanto Q contém Y. Só o quadrado central contém duas casas simétricas. Mas ele é formado por dois pares simétricos, logo tem 0, 2 ou 4 pinos, nunca 3.</p>
+<p><strong>Não há empate.</strong> Com o tabuleiro cheio, todos os quadrados estariam completos. Alguém vence antes, e não pode ser Tom.</p>
+</details>
+</div>

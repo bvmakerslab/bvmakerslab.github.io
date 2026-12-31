@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if page.title %}{{ page.title | escape }} | {% endif %}{{ site.title }}</title>
+<meta name="description" content="{% if page.description %}{{ page.description | escape }}{% else %}{{ site.description | escape }}{% endif %}">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&display=swap">
+<link rel="stylesheet" href="/assets/css/site.css">
+</head>
+<body>
+<header class="top"><nav aria-label="Principal">
+<a class="brand" href="/">{{ site.title }}</a>
+<a href="/"{% if page.section == "inicio" %} aria-current="page"{% endif %}>Início</a><a href="/jogos/"{% if page.section == "jogos" %} aria-current="page"{% endif %}>Jogos</a><a href="/publicacoes/"{% if page.section == "publicacoes" %} aria-current="page"{% endif %}>Publicações</a><a href="/dinamicas/"{% if page.section == "dinamicas" %} aria-current="page"{% endif %}>Dinâmicas</a>
+</nav></header>
+<main>
+{{ content }}
+</main>
+<footer>{{ site.title }}: matemática avançada, ciência e cultura maker.</footer>
+{% for s in page.scripts %}<script src="/assets/js/{{ s }}.js"></script>
+{% endfor %}</body>
+</html>
