@@ -98,13 +98,13 @@ function draw(){
   const S=50,M=20,W=M+n*S+2;
   $('rv-board').setAttribute('viewBox','0 0 '+W+' '+W);
   let out='<rect x="'+M+'" y="'+M+'" width="'+n*S+'" height="'+n*S+'" style="fill:var(--felt)"/>';
-  for(let k=0;k<=n;k++)out+='<path d="M'+M+' '+(M+k*S)+'h'+n*S+'M'+(M+k*S)+' '+M+'v'+n*S+'" stroke="#0b3b30" stroke-width="1" fill="none"/>';
+  for(let k=0;k<=n;k++)out+='<path d="M'+M+' '+(M+k*S)+'h'+n*S+'M'+(M+k*S)+' '+M+'v'+n*S+'" stroke="#2a1d78" stroke-width="1" fill="none"/>';
   for(let k=0;k<n;k++)out+='<text text-anchor="middle" x="'+(M+(k+.5)*S)+'" y="13">'+'abcdefgh'[k]+'</text><text text-anchor="middle" x="9" y="'+(M+(k+.5)*S+4)+'">'+(k+1)+'</text>';
   const X=i=>M+(i%n+.5)*S,Y=i=>M+(Math.floor(i/n)+.5)*S;
   s.b.forEach((v,i)=>{if(v)out+='<circle class="'+(v===1?'b':'w')+(s.flipped.includes(i)?' flip':'')+'" cx="'+X(i)+'" cy="'+Y(i)+'" r="20"/>';});
   if(s.last!==null)out+='<circle cx="'+X(s.last)+'" cy="'+Y(s.last)+'" r="5" style="fill:var(--mark)"/>';
   if(hints&&s.turn&&!isComputer(s.turn))for(const m of moves(s.b,s.turn))out+='<circle cx="'+X(m.i)+'" cy="'+Y(m.i)+'" r="7" fill="'+(s.turn===1?'#111':'#fff')+'" opacity=".45"/>';
-  if(keys)out+='<rect x="'+(X(cur)-25)+'" y="'+(Y(cur)-25)+'" width="50" height="50" fill="none" stroke="#ffcf33" stroke-width="3"/>';
+  if(keys)out+='<rect x="'+(X(cur)-25)+'" y="'+(Y(cur)-25)+'" width="50" height="50" fill="none" stroke="#f9dc1c" stroke-width="3"/>';
   $('rv-board').innerHTML=out;
   $('rv-score').innerHTML='<span><span class="chip" style="background:#111"></span>Pretas: '+count(s.b,1)+'</span><span><span class="chip" style="background:#fff"></span>Brancas: '+count(s.b,2)+'</span>';
   $('rv-status').textContent=s.msg;
