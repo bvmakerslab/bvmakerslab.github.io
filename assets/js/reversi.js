@@ -106,7 +106,7 @@ function draw(){
   if(hints&&s.turn&&!isComputer(s.turn))for(const m of moves(s.b,s.turn))out+='<circle cx="'+X(m.i)+'" cy="'+Y(m.i)+'" r="7" fill="'+(s.turn===1?'#111':'#fff')+'" opacity=".45"/>';
   if(keys)out+='<rect x="'+(X(cur)-25)+'" y="'+(Y(cur)-25)+'" width="50" height="50" fill="none" stroke="#f9dc1c" stroke-width="3"/>';
   $('rv-board').innerHTML=out;
-  $('rv-score').innerHTML='<span><span class="chip" style="background:#111"></span>Pretas: '+count(s.b,1)+'</span><span><span class="chip" style="background:#fff"></span>Brancas: '+count(s.b,2)+'</span>';
+  $('rv-score').innerHTML='<span><span class="chip" style="background:#1b1440"></span>Pretas: '+count(s.b,1)+'</span><span><span class="chip" style="background:#fff"></span>Brancas: '+count(s.b,2)+'</span>';
   $('rv-status').textContent=s.msg;
 }
 function fresh(){

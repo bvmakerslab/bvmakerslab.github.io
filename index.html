@@ -3,22 +3,40 @@ layout: default
 section: inicio
 scripts: [pilhas, inicio]
 ---
-<div class="hero">
-<div>
-<h1>Quatro pedras de um lado, seis do outro. Sua vez.</h1>
-<p>Tire quantas pedras quiser de uma pilha, ou a mesma quantidade das duas. Quem tirar a última pedra vence.</p>
-<p>Aqui, só uma jogada garante a vitória. Qual é?</p>
+<div class="open">
+<div class="intro">
+<h1>Clube de matemática, ciência e cultura maker</h1>
+<p>Somos estudantes do ensino médio. Nos encontros, a gente resolve problemas, joga, constrói e escreve sobre o que aprendeu.</p>
+<p>Este site guarda os jogos, os textos e as atividades do clube. Pode usar com a sua turma.</p>
 </div>
-<div>
+<div class="sheet challenge">
+<p class="hand">Desafio</p>
+<h2>Quatro pedras de um lado, seis do outro. Sua vez.</h2>
+<p>Tire quantas quiser de uma pilha, ou a mesma quantidade das duas. Quem tirar a última pedra vence. Só uma jogada garante a vitória. Qual é?</p>
 <div id="hero-piles"></div>
 <p class="say" id="hero-say" aria-live="polite"></p>
 </div>
 </div>
-<h2>Aqui a gente joga, monta e prova</h2>
-<p>O BVMakers é um clube de estudantes do ensino médio. A gente estuda matemática avançada, constrói coisas com as próprias mãos e conta para os outros o que descobriu.</p>
-<p>Comece por um jogo. Quando desconfiar de um padrão, tente provar que ele sempre funciona.</p>
-<div class="three" style="margin-top:28px">
-<div><h2>Jogos</h2><p>Contra o computador ou em dupla, com a origem de cada jogo e uma demonstração.</p><ul><li><a href="/jogos/duas-pilhas/">Duas pilhas</a></li><li><a href="/jogos/tom-e-jerry/">Tom e Jerry no tabuleiro</a></li><li><a href="/jogos/reversi/">Reversi</a></li></ul></div>
-<div><h2>Publicações</h2><p>Ciência e matemática explicadas de um jeito que dá para acompanhar.</p><ul>{% for post in site.posts limit:4 %}<li><a href="{{ post.url }}">{{ post.title | escape }}</a></li>{% endfor %}</ul></div>
-<div><h2>Dinâmicas</h2><p>Atividades e projetos para fazer nos encontros, com material simples.</p><ul><li><a href="/dinamicas/">Monte o seu Reversi</a></li><li><a href="/dinamicas/">Torneio das duas pilhas</a></li><li><a href="/dinamicas/">Tabuleiro gigante</a></li><li><a href="/dinamicas/">A dama encurralada</a></li></ul></div>
+
+<h2>Jogos</h2>
+<ul class="cards">
+<li><a href="/jogos/duas-pilhas/"><img src="/assets/img/duas-pilhas.svg" alt="" width="360" height="220"><strong>Duas pilhas</strong><span>Tire pedras de uma pilha ou das duas. Quem tirar a última vence.</span></a></li>
+<li><a href="/jogos/tom-e-jerry/"><img src="/assets/img/tom-e-jerry.svg" alt="" width="360" height="220"><strong>Tom e Jerry no tabuleiro</strong><span>Um pino por vez. Quem fechar um quadrado 2×2 vence.</span></a></li>
+<li><a href="/jogos/reversi/"><img src="/assets/img/reversi.svg" alt="" width="360" height="220"><strong>Reversi</strong><span>Cerque as peças do adversário e vire todas para a sua cor.</span></a></li>
+</ul>
+
+<h2>Últimas publicações</h2>
+<ul class="list">
+{% for post in site.posts limit:4 %}<li><a href="{{ post.url }}">{{ post.title | escape }}</a><p>{{ post.description | escape }}</p></li>
+{% endfor %}</ul>
+<p class="more"><a href="/publicacoes/">Ver todas as publicações</a></p>
+
+<h2>Para fazer no encontro</h2>
+<div class="sheet">
+<ul class="acts">
+<li><a href="/dinamicas/#monte-reversi"><img src="/assets/img/monte-reversi.svg" alt="" width="360" height="220"><span><strong>Monte o seu Reversi</strong><small>Trios, dois encontros. Papelão, tesoura e compasso.</small></span></a></li>
+<li><a href="/dinamicas/#torneio"><img src="/assets/img/torneio.svg" alt="" width="360" height="220"><span><strong>Torneio das duas pilhas</strong><small>Duplas, 40 minutos. Feijões ou tampinhas.</small></span></a></li>
+<li><a href="/dinamicas/#tabuleiro-gigante"><img src="/assets/img/tabuleiro-gigante.svg" alt="" width="360" height="220"><span><strong>Tabuleiro gigante</strong><small>Duas equipes, 30 minutos. Fita adesiva e copos.</small></span></a></li>
+<li><a href="/dinamicas/#dama"><img src="/assets/img/dama.svg" alt="" width="360" height="220"><span><strong>A dama encurralada</strong><small>Duplas ou trios, 30 minutos. Tabuleiro de xadrez.</small></span></a></li>
+</ul>
 </div>

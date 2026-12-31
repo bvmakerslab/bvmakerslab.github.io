@@ -6,9 +6,10 @@ section: publicacoes
 <h1>Publicações</h1>
 <p>Textos do clube sobre matemática, ciência e projetos.</p>
 <ul class="list">
-{% for post in site.posts %}<li><a href="{{ post.url }}">{{ post.title | escape }}</a><p>{{ post.description | escape }}</p></li>
+{% for post in site.posts %}<li><a href="{{ post.url }}">{{ post.title | escape }}</a><p>{{ post.description | escape }}</p><small>{% if post.autoria %}{{ post.autoria | escape }}, {% endif %}{{ post.date | date: "%d/%m/%Y" }}</small></li>
 {% endfor %}</ul>
 <h2>Quer escrever para o clube?</h2>
+<div class="sheet">
 <p>Não precisa ser especialista. Escolha algo que você aprendeu, montou ou tentou e não deu certo. Um bom roteiro:</p>
 <ol>
 <li><strong>Comece com uma pergunta</strong> que alguém da sua turma faria.</li>
@@ -18,3 +19,4 @@ section: publicacoes
 <li><strong>Termine com um desafio</strong> para quem leu.</li>
 </ol>
 <p>Se aparecer alguém na foto, peça autorização antes. Para menores de idade, a autorização é dos responsáveis.</p>
+</div>
